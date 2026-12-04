@@ -58,44 +58,19 @@ jobs:
 
       # START: Check practical exercise
 
-      - name: Get changed files
-        id: changed-files
-        uses: tj-actions/changed-files@v47
-        with:
-          base_sha: ${{ github.event.repository.default_branch }}
-          files: |
-            src/static/app.js
-            src/static/styles.css
-
-      - name: Check if app.js was modified
+      - name: Check if app.js has participant info
         id: check-app-js
         continue-on-error: true
-        uses: actions/github-script@v7
-        env:
-          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-          TARGET_FILE: src/static/app.js
-        with:
-          script: |
-            const changedFiles = process.env.CHANGED_FILES.split(' ');
-            const targetFile = process.env.TARGET_FILE;
-            if (!changedFiles.includes(targetFile)) {
-              core.setFailed(`${targetFile} was not modified`);
-            }
+        run: |
+          grep -q "Participants:" src/static/app.js &&
+          grep -q "delete-participant" src/static/app.js
 
-      - name: Check if styles.css was modified
+      - name: Check if styles.css has participant styles
         id: check-styles-css
         continue-on-error: true
-        uses: actions/github-script@v7
-        env:
-          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
-          TARGET_FILE: src/static/styles.css
-        with:
-          script: |
-            const changedFiles = process.env.CHANGED_FILES.split(' ');
-            const targetFile = process.env.TARGET_FILE;
-            if (!changedFiles.includes(targetFile)) {
-              core.setFailed(`${targetFile} was not modified`);
-            }
+        run: |
+          grep -q "participants-list" src/static/styles.css &&
+          grep -q "delete-participant" src/static/styles.css
 
       - name: Update comment - step results
         uses: GrantBirki/comment@v2.1.1

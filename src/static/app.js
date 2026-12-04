@@ -51,6 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
             deleteButton.type = "button";
             deleteButton.textContent = "Remove";
             deleteButton.setAttribute("aria-label", `Unregister ${participant}`);
+            deleteButton.title = `Unregister ${participant}`;
             deleteButton.addEventListener("click", async () => {
               await unregisterParticipant(name, participant);
             });
