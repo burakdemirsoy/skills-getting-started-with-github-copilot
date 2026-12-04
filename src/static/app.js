@@ -49,8 +49,9 @@ document.addEventListener("DOMContentLoaded", () => {
             const deleteButton = document.createElement("button");
             deleteButton.className = "delete-participant";
             deleteButton.type = "button";
-            deleteButton.textContent = "Delete";
+            deleteButton.textContent = "Remove";
             deleteButton.setAttribute("aria-label", `Unregister ${participant}`);
+            deleteButton.title = `Unregister ${participant}`;
             deleteButton.addEventListener("click", async () => {
               await unregisterParticipant(name, participant);
             });
